@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}About — CodeFix AI{% endblock %}
+{% block content %}
+<section class="page-heading"><div class="eyebrow">ABOUT THE PROJECT</div><h1>Helping beginners understand code errors.</h1><p class="lead">CodeFix AI is a student learning project that reviews code and explains possible programming issues in beginner-friendly language.</p></section>
+<section class="feature-grid"><article class="panel"><div class="feature-icon">⌘</div><h3>Review</h3><p>Submit code in C, Python, Java, or JavaScript for a structured review.</p></article><article class="panel"><div class="feature-icon">✦</div><h3>Learn</h3><p>Read explanations and suggested corrections to understand the concepts behind common errors.</p></article><article class="panel"><div class="feature-icon">↗</div><h3>Practice</h3><p>Use beginner debugging exercises and revisit saved analyses.</p></article></section>
+<div class="notice"><b>Important:</b> AI suggestions can be incorrect. Always review and test code in a safe development environment. The application analyzes submitted code as text; it does not execute it.</div>
+<div class="hero-actions"><a class="button primary" href="{{ url_for('register') }}">Get started</a><a class="button secondary" href="{{ url_for('index') }}">Back to home</a></div>
+{% endblock %}

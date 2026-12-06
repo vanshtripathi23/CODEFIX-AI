@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% if mode == "register" %}{% set page_title = "Create your account" %}{% else %}{% set page_title = "Welcome back" %}{% endif %}
+{% block title %}{{ page_title }} — CodeFix AI{% endblock %}
+{% block content %}
+<section class="page-heading"><div class="eyebrow">STUDENT WORKSPACE</div><h1>{{ page_title }}</h1><p class="muted">{% if mode == "register" %}Create an account to analyze code and save your learning history.{% else %}Log in to continue learning with CodeFix AI.{% endif %}</p></section>
+<section class="panel analyzer"><form method="post" action="{{ url_for('register' if mode == 'register' else 'login') }}">
+<label for="username">Username</label><input id="username" name="username" required minlength="3" maxlength="30" autocomplete="username" placeholder="Choose a username">
+<label for="password">Password</label><input id="password" name="password" type="password" required minlength="8" autocomplete="{% if mode == 'register' %}new-password{% else %}current-password{% endif %}" placeholder="At least 8 characters">
+<div class="form-bottom"><span class="muted small">{% if mode == "register" %}Use at least 8 characters for your password.{% else %}Enter your account details.{% endif %}</span><button class="button primary" type="submit">{% if mode == "register" %}Create account{% else %}Log in{% endif %} →</button></div>
+</form></section><p class="muted">{% if mode == "register" %}Already registered? <a href="{{ url_for('login') }}">Log in</a>{% else %}New to CodeFix AI? <a href="{{ url_for('register') }}">Create an account</a>{% endif %}</p>
+{% endblock %}
